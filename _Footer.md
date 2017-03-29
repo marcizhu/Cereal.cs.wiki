@@ -1,0 +1,1 @@
+<p align="center">[[Home|Home]] | [[About Cereal|About Cereal]] | [[Setup Guide|Setup guide]] | [[Technical Docs|Technical Docs]] | [[API Reference|Home#api-reference]] | Copyright © 2016 - 2017 The Cereal Team</p>
