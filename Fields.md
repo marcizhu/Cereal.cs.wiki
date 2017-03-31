@@ -1,4 +1,4 @@
-Fields are the simplest serialized data object. It has a name, and stores a single data type. The valid data types are: `bool`, `char`, `byte`, `short`, `int`, `long long`, `float`, `double` and `std::string` (C++) / `string` (C#)  
+Fields are the simplest serialized data object. It has a name, and stores a single data type. The valid data types are: `bool`, `char`, `byte`, `short`, `int`, `long long`, `float`, `double` and `string`  
 They are a good choice if you only need to store the contents of a single variable.
 
 ### Using fields
