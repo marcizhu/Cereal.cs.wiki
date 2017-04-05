@@ -11,7 +11,7 @@
 - [[Other resources (examples, tools, code snippets...)|Other resources]]
 
 ## Introduction
-**Cereal** allows you to read and write serialized data from  both memory and files, so you can use it store anything your program needs into a single file.  
+**Cereal** allows you to read and write serialized data from both memory and files, so you can use it to store anything your program needs into a single file.  
 The main purpose of this library was to be used in games to store player data and make multiplayer support much easier, but it can be used for any pupose.
 
 ## API Reference
