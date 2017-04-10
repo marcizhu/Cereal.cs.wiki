@@ -1,4 +1,4 @@
-**Cereal** (pronounced *Serial*) is a serialization library written by [raresica1234](https://github.com/raresica1234) and [marcizhu](https://github.com/marcizhu). The library is based on [TheCherno](https://github.com/TheCherno)'s [serialization library](https://github.com/TheCherno/JavaSerialization) for Java. The library is really simple and fully customizable to fit all your needs.
+**Cereal** (pronounced *Serial*) is a serialization library written by [raresica1234](https://github.com/raresica1234) and [marcizhu](https://github.com/marcizhu). The library is a C# port of [Cereal](https://github.com/marcizhu/Cereal), and it's also based on [TheCherno](https://github.com/TheCherno)'s [serialization library](https://github.com/TheCherno/JavaSerialization) for Java. The library is really simple and fully customizable to fit all your needs.
 
 ## Resources
 - [[Introduction|Home#introduction]]
