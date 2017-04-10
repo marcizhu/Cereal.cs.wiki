@@ -32,4 +32,4 @@ Environment | Supported? | Notes
 Microsoft Visual Studio 2015 Community Edition | Yes | -
 
 ## Known issues
-As far as we know, there aren't any issues with the library. If you discover a bug, please open an issue [here](https://github.com/marcizhu/Cereal/issues) and we will fix it as soon as possible.
+As far as we know, there aren't any issues with the library. If you discover a bug, please open an issue [here](https://github.com/marcizhu/Cereal-CSharp/issues) and we will fix it as soon as possible.
