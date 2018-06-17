@@ -6,9 +6,9 @@ To use fields, you only have to add the following code:
 ```cs
 Cereal.Field myField = new Cereal.Field("Field name", 'A');
 ```
-That will create a field with the name `"Field name"` and will store the character `A`. Now, you can use the function `Field::write(Buffer& buffer)` to serialize its contents to a [[buffer|Buffers]]:
+That will create a field with the name `"Field name"` and will store the character `A`. Now, you can use the function `Field.Write(ref Buffer buffer)` to serialize its contents to a [[buffer|Buffers]]:
 ```cs
-myField.write(ref buffer); // Write the contents of a field to the buffer
+myField.Write(ref buffer); // Write the contents of a field to the buffer
 ```
 Instead, if you need to deserialize the contents of a field, you will have to read a buffer containing a field, and then call a different function for each data type. Use the following table to find out the function you have to use:
 
@@ -22,8 +22,8 @@ string    | `getString()`| double    | `getDouble()`
 
 ```cs
 Cereal.Field myField = new Cereal.Field(); // We create an empty field because we will overwrite it anyway
-myField.read(ref buffer); // Now the field is full of data
-char deserializedData = myField.getChar(); // We store the contents of the field
+myField.Read(ref buffer); // Now the field is full of data
+char deserializedData = myField.GetChar(); // We store the contents of the field
 ```
 
 ## Properties
@@ -47,13 +47,13 @@ namespace MyProgram
             Cereal.Field myField = new Cereal.Field("Field name", 'A');
 
             // Writing a field
-            myField.write(ref buffer); // Write the field to the buffer
+            myField.Write(ref buffer); // Write the field to the buffer
 
             // Reading a field
             Cereal.Field otherField = new Cereal.Field(); // Create another field
             buffer.Position = 0; // Move the buffer back to the beginning
-            otherField.read(ref buffer); // Read the field from the buffer
-            char data = otherField.getChar(); // Now data should be equal to 'A'
+            otherField.Read(ref buffer); // Read the field from the buffer
+            char data = otherField.GetChar(); // Now data should be equal to 'A'
         }
     }
 }
