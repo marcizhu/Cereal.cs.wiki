@@ -2,17 +2,26 @@
 
 ## Resources
 - [[Introduction|Home#introduction]]
+- [[Key features|Home#key-features]]
 - [[API Reference|Home#api-reference]]
 - [[Download and install|Setup guide]]
 - [[Using the library|Using-the-library]]
 - [[Supported environments|Home#supported-environments]]
 - [[Known issues|Home#known-issues]]
 - [[Contributing to Cereal|How to contribute to Cereal]]
-- [[Other resources (examples, tools, code snippets...)|Other resources]]
 
 ## Introduction
 **Cereal** allows you to read and write serialized data from both memory and files, so you can use it to store anything your program needs into a single file.  
 The main purpose of this library was to be used in games to store player data and make multiplayer support much easier, but it can be used for any pupose.
+
+## Key features
+- No external dependencies
+- Cross-platform: works on Linux, Windows and MacOS
+- Lightweight
+- Uses only standard C# code
+- Has a C++ version
+- Easy to use
+- Up to 256 databases in a single file
 
 ## API Reference
 Cereal is made up of small clases that work toghether. The classes you will find inside the library are the following:
@@ -25,12 +34,14 @@ Cereal is made up of small clases that work toghether. The classes you will find
 - [[Reader/Writer|Reader and Writer]]: Those classes are used internally by the code. They allow to serialize and deserialize basic data types. You don't have to use them, but you definitely can.
 
 ## Supported environments
-The library was entirely made in [Microsoft Visual Studio 2015 Community Edition](https://www.visualstudio.com/products/visual-studio-community-vs), but it should work in any other environment, as it only uses standard C++ and C# code. If you have tested it in other environments, please edit this page.
+The library was entirely made in [Microsoft Visual Studio 2015 Community Edition](https://www.visualstudio.com/products/visual-studio-community-vs), but it should work in any other environment, as it only uses standard C# code. If you have tested it in other environments, please edit this page.
 
-Environment | Supported? | Notes
-:---        |    :---:   | :---:
-Microsoft Visual Studio 2015 Community Edition | Yes | -
-Microsoft Visual Studio 2017 Community Edition | Yes | -
+Operating system | Environment | Supported? | Notes
+:---             | :---        |    :---:   | :---:
+Windows 7/Vista/8/8.1/10 | Microsoft Visual Studio 2015 Community Edition | ![Yes][green tick] | -
+Windows 7/Vista/8/8.1/10 | Microsoft Visual Studio 2017 Community Edition | ![Yes][green tick] | -
 
 ## Known issues
 As far as we know, there aren't any issues with the library. If you discover a bug, please open an issue [here](https://github.com/marcizhu/Cereal-CSharp/issues) and we will fix it as soon as possible.
+
+[green tick]: https://g2gcommunities.org/wp-content/uploads/2014/10/addCheck.png "Fully supported"
