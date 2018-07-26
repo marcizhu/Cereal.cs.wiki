@@ -6,8 +6,6 @@
 - [[Resources|Home#resources]]
     - [[Setup guide|Setup guide]]
     - [[Using the library|Using the library]]
-    - [[Examples|Other resources#examples]]
-    - [[Useful snippets|Other resources#useful-snippets]]
     - [[Supported environments|Home#supported-environments]]
     - [[Known issues|Home#known-issues]]
 - [[Quick API reference|Home#api-reference]]
