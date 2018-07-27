@@ -36,15 +36,18 @@ Cereal is made up of small clases that work toghether. The classes you will find
 ## Supported environments
 The library was entirely made in [Microsoft Visual Studio 2015 Community Edition](https://www.visualstudio.com/products/visual-studio-community-vs), but it should work in any other environment, as it only uses standard C# code. If you have tested it in other environments, please edit this page.
 
-Operating system         | Environment                                    | Supported?         | Notes
-:---                     | :---                                           |    :---:           | :---:
-Windows 7/Vista/8/8.1/10 | Microsoft Visual Studio 2015 Community Edition | ![Yes][green tick] | -
-Windows 7/Vista/8/8.1/10 | Microsoft Visual Studio 2017 Community Edition | ![Yes][green tick] | -
-MacOS High Sierra        | Microsoft Visual Studio Code 1.25.1 (x64)      | ![Yes][green tick] | -
+Operating system    | Environment                                    | Supported?   | Notes
+:---:               | :---                                           | :---:        | :---:
+![Windows][windows] | Microsoft Visual Studio 2015 Community Edition | ![Yes][tick] | -
+![Windows][windows] | Microsoft Visual Studio 2017 Community Edition | ![Yes][tick] | -
+![MacOS][mac]       | Microsoft Visual Studio Code 1.25.1 (x64)      | ![Yes][tick] | -
 
 This library is **fully compatible** with its [C++ version](https://github.com/marcizhu/Cereal). This means that files made using the C++ version can be opened by the C# port, and of course files made with the C# port can be read by the C++ version.
 
 ## Known issues
 As far as we know, there aren't any issues with the library. If you discover a bug, please open an issue [here](https://github.com/marcizhu/Cereal-CSharp/issues) and we will fix it as soon as possible.
 
-[green tick]: https://g2gcommunities.org/wp-content/uploads/2014/10/addCheck.png "Fully supported"
+[tick]: https://g2gcommunities.org/wp-content/uploads/2014/10/addCheck.png "Fully supported"
+[windows]: https://www.iconfinder.com/icons/317717/download/png/24 "Windows Vista/7/8/8.1/10"
+[linux]: https://www.iconfinder.com/icons/2993682/download/png/24 "Linux Debian/Ubuntu/Mint"
+[mac]: https://www.iconfinder.com/icons/245978/download/png/24 "MacOS High Sierra"
