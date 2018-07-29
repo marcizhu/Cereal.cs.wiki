@@ -38,9 +38,9 @@ The library was entirely made in [Microsoft Visual Studio 2015 Community Edition
 
 Operating system    | Environment                                    | Supported?   | Notes
 :---:               | :---                                           | :---:        | :---:
-![Windows][windows] | Microsoft Visual Studio 2015 Community Edition | ![Yes][tick] | -
-![Windows][windows] | Microsoft Visual Studio 2017 Community Edition | ![Yes][tick] | -
-![MacOS][mac]       | Microsoft Visual Studio Code 1.25.1 (x64)      | ![Yes][tick] | -
+<img src="https://www.iconfinder.com/icons/317717/download/svg/256" width="24"> | Microsoft Visual Studio 2015 Community Edition | ![Yes][tick] | -
+<img src="https://www.iconfinder.com/icons/317717/download/svg/256" width="24"> | Microsoft Visual Studio 2017 Community Edition | ![Yes][tick] | -
+<img src="https://www.iconfinder.com/icons/245978/download/svg/256" width="18"> | Microsoft Visual Studio Code 1.25.1 (x64) | ![Yes][tick] | -
 
 This library is **fully compatible** with its [C++ version](https://github.com/marcizhu/Cereal). This means that files made using the C++ version can be opened by the C# port, and of course files made with the C# port can be read by the C++ version.
 
