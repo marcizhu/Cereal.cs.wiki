@@ -50,7 +50,7 @@ namespace MyProgram
             Cereal.Array myArray = new Cereal.Array("Array name", words);
 
             // Writing an array
-            Array.Write(ref buffer); // Write the array to the buffer
+            myArray.Write(ref buffer); // Write the array to the buffer
 
             // Reading an array
             Cereal.Array otherArray = new Cereal.Array(); // Create another array
