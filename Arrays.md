@@ -47,7 +47,7 @@ namespace MyProgram
         {
             string[] words = { "array", "of", "words", "to save in the serialized array" };
             Cereal.Buffer buffer = new Cereal.Buffer(1024); // Create a buffer with 1024 bytes
-            Cereal.Array myArray = new Cereal.Array("Array name", words);
+            Cereal.Array myArray = new Cereal.Array("Array name", words); // Create an array with the strings in 'words'
 
             // Writing an array
             myArray.Write(ref buffer); // Write the array to the buffer
