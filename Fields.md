@@ -12,13 +12,19 @@ myField.Write(ref buffer); // Write the contents of a field to the buffer
 ```
 Instead, if you need to deserialize the contents of a field, you will have to read a buffer containing a field, and then call a different function for each data type. Use the following table to find out the function you have to use:
 
-Data Type | Function     | Data Type | Function
-:-------- | :----------- | :-------- | :-------
-bool      | `getBool()`  | int       | `getInt32()`
-char      | `getChar()`  | float     | `getFloat()`
-byte      | `getByte()`  | long      | `getInt64()`
-short     | `getShort()` | Int64     | `getInt64()`
-string    | `getString()`| double    | `getDouble()`
+Data Type | Function     | Description
+:-------- | :----------- | :-------- 
+`bool`      | `getBool()`  | Returns the `bool` contained in the field
+`char`      | `getChar()`  | Returns the `char` contained in the field
+`byte`      | `getByte()`  | Returns the `byte` contained in the field
+`short`     | `getShort()` | Returns the `short` contained in the field
+`string`    | `getString()`| Returns the `string` contained in the field
+`int`       | `getInt32()` | Returns the `int` contained in the field
+`float`     | `getFloat()` | Returns the `float` contained in the field
+`Int64`     | `getInt64()` | Returns the `Int64` contained in the field
+`double`    | `getDouble()`| Returns the `double` contained in the field
+
+The property `DataType` of fields might be used to determine the type of data inside and call the appropriate function.
 
 ```cs
 Cereal.Field myField = new Cereal.Field(); // We create an empty field because we will overwrite it anyway
@@ -29,11 +35,11 @@ char deserializedData = myField.GetChar(); // We store the contents of the field
 ## Properties
 Because C# supports this cool feature, we took advantage of it. We removed some _getters_ and _setters_ and replaced them with properties:
 
-Property | Accessor | C++ getter | C++ setter
-:------- | :------: | :--------- | :--------:
-Name | `get; set` | `getName()` | -
-Size | `get` | `getSize()` | -
-DataType | `get` | `getDataType()` | -
+Property  | Accessor   | C++ getter      | C++ setter | Return data
+:-------  | :--------: | :---------      | :--------: | :---------
+Name      | `get; set` | `getName()`     | -          | Name of the field (`string`)
+Size      | `get`      | `getSize()`     | -          | Size (in bytes) of the serialized field (`uint`)
+DataType  | `get`      | `getDataType()` | -          | Data type of the data (`Cereal.Global.DataType`)
 
 ## Sample code:
 ```cs
