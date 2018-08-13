@@ -26,6 +26,8 @@ Data Type | Function     | Description
 
 The property `DataType` of fields might be used to determine the type of data inside and call the appropriate function.
 
+This is how to deserialize a field stored in a buffer:
+
 ```cs
 Cereal.Field myField = new Cereal.Field(); // We create an empty field because we will overwrite it anyway
 myField.Read(ref buffer); // Now the field is full of data
