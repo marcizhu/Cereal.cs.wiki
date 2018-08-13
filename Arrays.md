@@ -1,0 +1,64 @@
+Arrays are used to store C# arrays. The supported data types are: `bool`, `char`, `byte`, `short`, `int`, `UInt64`, `float`, `double` and `string`.  
+Arrays are really useful to store coordinates, vectors, vertices...
+
+## Using arrays
+To create an array, we just have to give it a name and an array of data. Because C# arrays already contain the number of elements in the array, in the C# version of Cereal we do not need to specify an item count:
+```cs
+int[] myArrayData = { 1, 2, 3, 4 }; // Data to be stored by the array
+Cereal.Array myArray = new Cereal.Array("Array name", myArrayData); // Create an array with the data 'myArrayData'
+```
+That will create an array with the name `Array name` and it will contain the data `{ 1, 2, 3, 4 }`.  
+Next, we can write everything into a [[buffer|Buffers]]:
+```cs
+myArray.Write(ref buffer) // Write 'myArray' to the buffer 'buffer'
+```
+To read an array, we just have to call `Array.Read(ref Buffer buffer)`:
+```cs
+Cereal.Array otherArray = new Cereal.Array(); // Create an empty array
+otherArray.Read(ref buffer); // Read the array data from the buffer
+```
+And now our array should contain the data. To retrieve the original array we can use two functions: the first one is `List<type> GetArray()`, which returns a `List<type>` with the original array. The other function is `type[] GetRawArray(type[] mem)`. That last one copies the array data to a memory address we give to it, so it's better if we want to have a *pure* C# array. Anyway, here's how to use both:
+```cs
+List<int> arrayData = otherArray.GetArray(); // Get the list with the array data
+// ...
+int[] arrayData = new int[otherArray.ItemCount]; // Create a pointer to store our data
+arrayData = otherArray.GetRawArray(arrayData); // Store the array data in 'arrayData'
+```
+
+For more information about how to use arrays with objects, please check out [[objects|Objects]].
+
+## Properties
+This is the list of the properties exposed by this class and their C++ equivalent, along with the accessor of each property:
+
+Property  | Accessor   | C++ getter      | C++ setter | Return data
+:-------  | :--------: | :---------      | :--------: | :---------
+Name      | `get; set` | `getName()`     | -          | Name of the array (`string`)
+Size      | `get`      | `getSize()`     | -          | Size (in bytes) of the serialized array (`uint`)
+ItemCount | `get`      | `getCount()`    | -          | Amount of items in the array (`uint`)
+DataType  | `get`      | `getDataType()` | -          | Data type of the data (`Cereal.Global.DataType`)
+
+## Sample code
+```cs
+namespace MyProgram
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string[] words = { "array", "of", "words", "to save in the serialized array" };
+            Cereal.Buffer buffer = new Cereal.Buffer(1024); // Create a buffer with 1024 bytes
+            Cereal.Array myArray = new Cereal.Array("Array name", words);
+
+            // Writing an array
+            Array.Write(ref buffer); // Write the array to the buffer
+
+            // Reading an array
+            Cereal.Array otherArray = new Cereal.Array(); // Create another array
+            buffer.Position = 0; // Move the buffer back to the beginning
+            otherArray.Read(ref buffer); // Read the array from the buffer
+
+            List<string> data = otherArray.GetArray(); // Get the array. 'data' now contains the strings in'words'
+        }
+    }
+}
+```
