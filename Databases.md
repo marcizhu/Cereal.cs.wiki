@@ -63,7 +63,7 @@ Cereal.Database myDatabase = new Cereal.Database("Database name", Cereal.Global.
 
 This version has exactly the same features and capabilities of the version 1.0, but it adds a checksum to check for file corruptions. Each database has one, so that if a file contains multiple databases and the file gets corrupted, it is possible to check which databases are damaged and which are intact.
 
-The library will check the database integrity upon loading. If it finds a mismatch between the written database checksum and the calculated one, it will throw an `std::logic_error` exception. You can use a `try...catch` block to detect this events.
+The library will check the database integrity upon loading. If it finds a mismatch between the written database checksum and the calculated one, it will throw an `ArgumentOutOfRangeException`. You can use a `try...catch` block to detect this events.
 
 Note that using `VERSION_LATEST` instead of `VERSION_2_0` or not specifying a version at all will use this version by default.
 
