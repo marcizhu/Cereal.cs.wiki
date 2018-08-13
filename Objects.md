@@ -73,7 +73,7 @@ namespace MyProgram
 
             // Adding fields and arrays to objects
             myObject.AddField(myField); // Add the field to the object
-            myObject.AddArray(myArray); // add the array to the object
+            myObject.AddArray(myArray); // Add the array to the object
 
             // Writing an object
             myObject.Write(ref buffer); // Write the object to the buffer
