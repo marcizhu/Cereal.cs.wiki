@@ -63,19 +63,29 @@ namespace MyProgram
     {
         static void Main(string[] args)
         {
-            string[] words = { "array", "of", "words", "to save in the serialized array" };
             Cereal.Buffer buffer = new Cereal.Buffer(1024); // Create a buffer with 1024 bytes
-            Cereal.Array myArray = new Cereal.Array("Array name", words);
+            string[] words = { "array", "of", "words", "to save in the serialized array" };
 
-            // Writing an array
-            Array.Write(ref buffer); // Write the array to the buffer
+            Cereal.Object myObject = new Cereal.Object("Object name"); // Create an object to store our arrays & fields
 
-            // Reading an array
-            Cereal.Array otherArray = new Cereal.Array(); // Create another array
+            Cereal.Array myArray = new Cereal.Array("Array name", words); // Create an array containing the strings in 'words'
+            Cereal.Field myField = new Cereal.Field("Field name", 42); // Create a field with the value '42'
+
+            // Adding fields and arrays to objects
+            myObject.AddField(myField); // Add the field to the object
+            myObject.AddArray(myArray); // add the array to the object
+
+            // Writing an object
+            myObject.Write(ref buffer); // Write the object to the buffer
+
+            // Reading an object
+            Cereal.Object otherObject = new Cereal.Object(); // Create another object
             buffer.Position = 0; // Move the buffer back to the beginning
-            otherArray.Read(ref buffer); // Read the array from the buffer
+            otherObject.Read(ref buffer); // Read the object from the buffer
 
-            List<string> data = otherArray.GetArray(); // Get the array. 'data' now contains the strings in'words'
+            // Getting a field and an array from an object
+            Cereal.Field field = otherObject.GetField("Field name"); // Get the field
+            Cereal.Array array = otherObject.GetArray("Array name"); // Get the array
         }
     }
 }
