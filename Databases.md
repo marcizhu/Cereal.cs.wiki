@@ -31,6 +31,8 @@ Once our database is filled with our objects, we can then write it into a [[buff
 myDatabase.Write(ref buffer);
 ```
 
+This function will return `true` if everything was serialized properly, and `false` if it failed. Normally, if the function returns `false` means that the buffer is too small to store that database, its objects and the fields and arrays of each object.
+
 We can also read a database by doing:
 
 ```cs
