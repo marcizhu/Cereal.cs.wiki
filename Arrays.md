@@ -12,6 +12,8 @@ Next, we can write everything into a [[buffer|Buffers]]:
 ```cs
 myArray.Write(ref buffer) // Write 'myArray' to the buffer 'buffer'
 ```
+`Array.Write` will return `true` if the array was successfully serialized, and `false` otherwise. Normally, if the function fails is because the buffer is too small to store that array.
+
 To read an array, we just have to call `Array.Read(ref Buffer buffer)`:
 ```cs
 Cereal.Array otherArray = new Cereal.Array(); // Create an empty array
