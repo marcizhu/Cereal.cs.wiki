@@ -15,8 +15,8 @@ If the writing process fails, the function write will return `false`. Else, it w
 
 Instead, if you need to deserialize the contents of a field, you will have to read a buffer containing a field, and then call a different function for each data type. Use the following table to find out the function you have to use:
 
-Data Type | Function     | Description
-:-------- | :----------- | :-------- 
+Data Type   | Function     | Description
+:--------   | :----------- | :-------- 
 `bool`      | `getBool()`  | Returns the `bool` contained in the field
 `char`      | `getChar()`  | Returns the `char` contained in the field
 `byte`      | `getByte()`  | Returns the `byte` contained in the field
