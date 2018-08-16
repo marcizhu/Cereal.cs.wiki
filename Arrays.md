@@ -19,12 +19,31 @@ To read an array, we just have to call `Array.Read(ref Buffer buffer)`:
 Cereal.Array otherArray = new Cereal.Array(); // Create an empty array
 otherArray.Read(ref buffer); // Read the array data from the buffer
 ```
-And now our array should contain the data. To retrieve the original array we can use two functions: the first one is `List<type> GetArray()`, which returns a `List<type>` with the original array. The other function is `type[] GetRawArray(type[] mem)`. That last one copies the array data to a memory address we give to it, so it's better if we want to have a *pure* C# array. Anyway, here's how to use both:
+And now our array should contain the data. To retrieve the original array we can use two functions: the first one  is `type[] GetRawArray(type[] mem)`, which copies the array data to a memory address we give to it, so it's better if we want to have a *pure* C# array:
+
 ```cs
-List<int> arrayData = otherArray.GetArray(); // Get the list with the array data
-// ...
 int[] arrayData = new int[otherArray.ItemCount]; // Create a pointer to store our data
 arrayData = otherArray.GetRawArray(arrayData); // Store the array data in 'arrayData'
+```
+
+If we instead want to get a `List<>` containing our array data, we will need to call a different function depending on the data type contained by the array. Use the following table to find out the function you have to use:
+
+Data Type   | Function          | Description
+:--------   | :-----------      | :-------- 
+`bool`      | `getArrayBool()`  | Returns a `List<bool>` containing the array data
+`char`      | `getArrayChar()`  | Returns a `List<char>` containing the array data
+`byte`      | `getArrayByte()`  | Returns a `List<byte>` containing the array data
+`short`     | `getArrayShort()` | Returns a `List<short>` containing the array data
+`string`    | `getArrayString()`| Returns a `List<string>` containing the array data
+`int`       | `getArrayInt32()` | Returns a `List<int>` containing the array data
+`float`     | `getArrayFloat()` | Returns a `List<float>` containing the array data
+`Int64`     | `getArrayInt64()` | Returns a `List<Int64>` containing the array data
+`double`    | `getArrayDouble()`| Returns a `List<double>` containing the array data
+
+Here's an example code to get an `int` array out of a serialized array using this function:
+
+```cs
+List<int> arrayData = otherArray.GetArrayInt32(); // Get the list with the array data
 ```
 
 For more information about how to use arrays with objects, please check out [[objects|Objects]].
@@ -47,7 +66,7 @@ namespace MyProgram
     {
         static void Main(string[] args)
         {
-            string[] words = { "array", "of", "words", "to save in the serialized array" };
+            string[] words = { "array", "of", "strings", "to save in the serialized array" };
             Cereal.Buffer buffer = new Cereal.Buffer(1024); // Create a buffer with 1024 bytes
             Cereal.Array myArray = new Cereal.Array("Array name", words); // Create an array with the strings in 'words'
 
@@ -59,7 +78,7 @@ namespace MyProgram
             buffer.Position = 0; // Move the buffer back to the beginning
             otherArray.Read(ref buffer); // Read the array from the buffer
 
-            List<string> data = otherArray.GetArray(); // Get the array. 'data' now contains the strings in'words'
+            List<string> data = otherArray.GetArrayString(); // Get the array. 'data' now contains the strings in'words'
         }
     }
 }
